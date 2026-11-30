@@ -10,7 +10,7 @@
         "concurrently": "^10.0.7",
         "laravel-vite-plugin": "^3.2",
         "sass": "^1.108.2",
-        "vite": "^8.3.8"
+        "vite": "^8.4.0"
     },
     "optionalDependencies": {
         "@laravel/multiplex": "^0.4.1"
@@ -18,7 +18,7 @@
     "dependencies": {
         "@popperjs/core": "^2.11.8",
         "bootstrap": "^5.3.9",
-        "chart.js": "^4.6.1",
+        "chart.js": "^4.6.2",
         "sortablejs": "^1.15.7"
     }
 }
