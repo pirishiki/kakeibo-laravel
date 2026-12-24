@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use App\Support\BackupFolder;
 use App\Support\ConcurrencyError;
 use Illuminate\Routing\Middleware\SubstituteBindings;
 use Illuminate\Support\Facades\URL;
@@ -19,7 +20,8 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        //
+        // 自動バックアップの置き場。テストでは、ためしのフォルダに差しかえる（本物の中身で結果が変わらないように）
+        $this->app->bind(BackupFolder::class, fn () => new BackupFolder(base_path('backups')));
     }
 
     /**

@@ -1,17 +1,27 @@
 {{-- ホームのお知らせ（画面設計書 5.2）。app/Livewire/PendingAmounts.php とつながっている
      「金額がまだ」は、ふだんは 1 行で、押すとその場で入力欄が開く。「取っておく額を下回っています」は押すと口座の管理へ。
+     自動バックアップのお知らせは、いちばん上に出すだけで、移る先はない。
      お知らせが 1 つもないときは、カードごと出さない --}}
 {{-- ホームの横並び（row）の 1 つとして、横いっぱいに出す。お知らせがないときは、すき間もできないように隠す --}}
-<div @class(['col-12', 'd-none' => $this->items === [] && $shortages === [] && $budgetAlerts === [] && $notice === ''])>
+<div @class(['col-12', 'd-none' => $this->items === [] && $backupAlerts === [] && $shortages === [] && $budgetAlerts === [] && $notice === ''])>
     {{-- 入れた金額を使えなかったときは、黙らずに知らせる（お知らせが全部なくなったときも出す） --}}
     @if ($notice !== '')
         <div class="alert alert-warning" role="alert">{{ $notice }}</div>
     @endif
 
-    @if ($this->items !== [] || $shortages !== [] || $budgetAlerts !== [])
+    @if ($this->items !== [] || $backupAlerts !== [] || $shortages !== [] || $budgetAlerts !== [])
         <section class="card home-card border-primary">
             <div class="card-body">
                 <h2 class="home-label">お知らせ</h2>
+                {{-- 自動バックアップが止まっているとき。記録を失うおそれがあるので、いちばん上に赤で出す。押して移る先はない --}}
+                @foreach ($backupAlerts as $alert)
+                    <div class="mb-2">
+                        <div class="text-danger">{{ $alert['text'] }}</div>
+                        @if ($alert['hint'] !== null)
+                            <div class="small text-secondary">{{ $alert['hint'] }}</div>
+                        @endif
+                    </div>
+                @endforeach
                 {{-- 取っておく額を下回っている口座（「金額」の口座で、今月末の見込みの残高が足りないとき） --}}
                 @foreach ($shortages as $name)
                     <a href="{{ route('accounts.index') }}" class="d-block text-decoration-none mb-1">{{ $name }} が取っておく額を下回っています <span aria-hidden="true">›</span></a>
