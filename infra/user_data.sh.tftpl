@@ -12,10 +12,10 @@ mkswap /swapfile
 swapon /swapfile
 echo '/swapfile swap swap defaults 0 0' >> /etc/fstab
 
-# 2. 部品：PHP 8.5（手元と同じ。Laravel が使う拡張だけ）・nginx・Node.js 24（画面のファイルのビルド用。手元と同じ）・git・jq・unzip
+# 2. 部品：PHP 8.5（手元と同じ。Laravel が使う拡張だけ）・nginx・Node.js 26（画面のファイルのビルド用。手元と同じ）・git・jq・unzip
 #    （unzip がないと、Composer が部品の圧縮ファイルを開けず、部品を 1 つずつ git で取ってくる遅い形になる）
-dnf install -y php8.5-cli php8.5-fpm php8.5-mysqlnd php8.5-mbstring php8.5-xml nginx nodejs24 nodejs24-npm git jq unzip
-alternatives --set node /usr/bin/node-24
+dnf install -y php8.5-cli php8.5-fpm php8.5-mysqlnd php8.5-mbstring php8.5-xml nginx nodejs26 nodejs26-npm git jq unzip
+alternatives --set node /usr/bin/node-26
 
 # 3. Composer（PHP の部品を入れる道具）。配り元の署名と照らしてから入れる
 #    最初の準備は HOME（利用者の部屋の場所）が空のまま動き、Composer は HOME がないと止まるので、root の部屋を渡す

@@ -151,7 +151,7 @@ Livewire は、画面の部品を PHP で書き、ブラウザとサーバーの
 | PHP 8.5 | `winget install --id PHP.PHP.8.5 --source winget` |
 | Composer 2 | [公式のインストーラー](https://getcomposer.org/download/)（ハッシュを確かめてから動かす） |
 | Docker Desktop | 公式サイトから入れる。設定で「サインインしたら起動する」をオンにする |
-| Node.js 24（LTS） | 公式サイトか winget で入れる |
+| Node.js 26（LTS） | 公式サイトか winget で入れる |
 
 PHP の設定（php.ini）は、PHP のフォルダの中ではなく、ユーザーのフォルダ（例：`C:\Users\<名前>\php-config\php.ini`）に置き、ユーザーの環境変数 `PHPRC` でその場所を教える。winget で PHP を更新しても、設定が消えないようにするため。
 
@@ -160,7 +160,7 @@ PHP の設定（php.ini）は、PHP のフォルダの中ではなく、ユー�
 - ウイルス対策ソフトが HTTPS の中身を調べている PC では、そのソフトの証明書を足した証明書の束を `curl.cainfo` と `openssl.cafile` に書く（ないと、Composer が「証明書が信用できない」で止まる）
 - 設定のフォルダの名前は `.php` のようにしない。ファイル名に見えて、ウイルス対策ソフトが php.exe を止めることがあった
 
-確かめる：`php -v`（8.5.x）、`composer diagnose`（全部 OK）、`docker version`、`node -v`（v24.x）。
+確かめる：`php -v`（8.5.x）、`composer diagnose`（全部 OK）、`docker version`、`node -v`（v26.x）。
 
 ### 2. リポジトリを取ってきて、部品を入れる
 
