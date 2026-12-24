@@ -44,7 +44,7 @@
    - 自動チェック（CI、`.github/workflows/ci.yml`）は 3 つ。3 つともルールセット `protect-master` の必須チェックで、通らない PR はマージできない（N-19）。PR を作る前に、手元で同じチェックを動かして通しておく。
      | チェックの名前 | 中身 | 手元で動かすコマンド |
      |---|---|---|
-     | `test` | テスト（PHPUnit）と、まちがい探し（Larastan） | `php artisan test` と `vendor/bin/phpstan analyse` |
+     | `test` | テスト（PHPUnit）と、まちがい探し（Larastan） | `php artisan test` と `vendor/bin/phpstan analyse --memory-limit=1G` |
      | `lint` | 書き方（Pint） | `vendor/bin/pint --test`（直すときは `vendor/bin/pint`） |
      | `build` | 画面用のファイルのビルド（Vite） | `npm.cmd run build` |
    - テストは MySQL のテスト用のデータベース `kakeibo_testing` を使う（`phpunit.xml`）。手元では `docker compose up -d --wait` で MySQL を動かしておく（`--wait` は、MySQL が受けつけられる状態になるまで待つ）。

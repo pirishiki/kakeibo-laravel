@@ -18,6 +18,8 @@
         </include>
     </source>
     <php>
+        <!-- テスト全部を 1 回で流すと、PHP のはじめの上限（128M）では足りなくなるため、PC の設定によらず 1G にする -->
+        <ini name="memory_limit" value="1G"/>
         <env name="APP_ENV" value="testing"/>
         <env name="APP_MAINTENANCE_DRIVER" value="file"/>
         <env name="BCRYPT_ROUNDS" value="4"/>
