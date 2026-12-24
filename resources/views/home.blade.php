@@ -9,8 +9,8 @@
     <h1 class="visually-hidden">ホーム</h1>
 
     <div class="row g-3">
-        {{-- お知らせ：金額がまだの定期的な記録（第 2 段階）。あるときだけ、いちばん上に出す --}}
-        <livewire:pending-amounts :shortages="$shortages" :budget-alerts="$budgetAlerts" :today="$today->toDateString()" :draft="$draft" />
+        {{-- お知らせ：自動バックアップ・取っておく額・予算・金額がまだの定期的な記録。あるときだけ、いちばん上に出す --}}
+        <livewire:pending-amounts :backup-alerts="$backupAlerts" :shortages="$shortages" :budget-alerts="$budgetAlerts" :today="$today->toDateString()" :draft="$draft" />
 
         {{-- 使える額（第 2 段階）：いちばん大きな、色つきのカード。1 日あたり・1 週間あたりと、押すと開く内訳 3 行 --}}
         @if ($accounts->isNotEmpty())

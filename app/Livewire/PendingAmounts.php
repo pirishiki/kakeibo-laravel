@@ -19,6 +19,7 @@ use Livewire\Component;
 /**
  * ホームのお知らせ「金額がまだのものが ○ 件あります」（画面設計書 5.2）。Livewire の部品
  * ふだんは 1 行で、押すとその場で入力欄が開く（Bootstrap の collapse）。まとめて保存・今回はなし。
+ * 自動バックアップ・取っておく額・予算のお知らせは、ホームから渡されたものを、同じカードに出す。
  * お知らせが 1 つもないときは、カードごと出さない
  *
  * @property-read list<array{recurring: Recurring, month: CarbonImmutable, date: CarbonImmutable, estimate: int|null, label: string|null}> $items
@@ -30,6 +31,10 @@ class PendingAmounts extends Component
 
     /** 入れた金額を使えなかったときの知らせ。ないときは空 */
     public string $notice = '';
+
+    /** @var list<array{text: string, hint: string|null}> 自動バックアップのお知らせ（画面設計書 5.2。app/Support/BackupFolder.php）。ホームから渡す */
+    #[Locked]
+    public array $backupAlerts = [];
 
     /** @var array<int, string> 取っておく額を下回っている口座（画面設計書 5.2 のお知らせ）：id → 名前。ホームから渡す */
     #[Locked]
@@ -54,11 +59,13 @@ class PendingAmounts extends Component
      *
      * @param  array<int, string>  $shortages
      * @param  list<array{name: string, status: array{budget: int, spent: int, percent: int, warn: bool, over: bool, rest: int}}>  $budgetAlerts
+     * @param  list<array{text: string, hint: string|null}>  $backupAlerts
      */
-    public function mount(array $shortages = [], array $budgetAlerts = [], ?string $today = null, ?string $draft = null): void
+    public function mount(array $shortages = [], array $budgetAlerts = [], ?string $today = null, ?string $draft = null, array $backupAlerts = []): void
     {
         $this->shortages = $shortages;
         $this->budgetAlerts = $budgetAlerts;
+        $this->backupAlerts = $backupAlerts;
         $this->firstDay = $today !== null ? CarbonImmutable::parse($today) : null;
 
         $saved = $draft !== null && preg_match('/^[A-Za-z0-9]{1,64}$/', $draft) === 1 ? session()->pull('pending.draft.'.$draft) : null;
