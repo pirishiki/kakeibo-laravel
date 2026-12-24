@@ -236,7 +236,7 @@ PR を作る前に、CI（`.github/workflows/ci.yml`）と同じチェックを�
 
 | CI のチェック | 手元で動かすコマンド |
 |---|---|
-| `test` | `php artisan test` と `vendor/bin/phpstan analyse` |
+| `test` | `php artisan test` と `vendor/bin/phpstan analyse --memory-limit=1G` |
 | `lint` | `vendor/bin/pint --test`（直すときは `vendor/bin/pint`） |
 | `build` | `npm.cmd run build` |
 
@@ -303,7 +303,7 @@ powershell -ExecutionPolicy Bypass -File scripts\db-backup-schedule.ps1 -Remove
 
 ### 9. 部品の更新
 
-部品の新しい版が出ると、Dependabot が更新の PR を毎週月曜 9 時に作る（`.github/dependabot.yml`、N-17）。イシューは作らない。CI の 3 つが通ったのを見てマージする。あぶない穴が見つかったときの PR は、曜日に関係なくすぐ来る。
+部品の新しい版が出ると、Dependabot が更新の PR を毎週月曜 9 時に作る（`.github/dependabot.yml`、N-17）。イシューは作らない。CI の 3 つが通ったのを見てマージする。あぶない穴が見つかったときの PR は、曜日に関係なくすぐ来る。Sass のふだんの大きな更新（2.x 以降）だけは、Bootstrap がまだ対応していないので止めている（理由と外すときは要件定義書 4.1 の ⑥）。
 
 ## AWS へのデプロイ
 

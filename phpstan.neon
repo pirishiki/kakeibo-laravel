@@ -1,5 +1,5 @@
 # Larastan（PHPStan に Laravel の知識を足したもの）の設定。コードを動かす前に読んで、型のまちがいを探す
-# 動かし方：vendor/bin/phpstan analyse
+# 動かし方：vendor/bin/phpstan analyse --memory-limit=1G
 includes:
     - vendor/larastan/larastan/extension.neon
 

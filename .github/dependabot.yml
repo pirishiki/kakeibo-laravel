@@ -25,6 +25,13 @@ updates:
     groups:
       npm-minor-and-patch:
         update-types: [minor, patch]
+    ignore:
+      # Sass 2 では、Bootstrap 5.3 の中の計算が動かず、ビルドが失敗する（イシュー #106）。
+      # 止まるのは 2.x 以降へのふだんの更新だけ。1.x の中の更新と、あぶない穴を直す PR は今までどおり来る。
+      # 外すとき：Bootstrap の更新の PR（まとめの PR の中もふくむ）が来るたびに、リリースノートで
+      # Sass 2 への対応を確かめ、対応していたらこの ignore を外す。
+      - dependency-name: sass
+        update-types: ["version-update:semver-major"]
 
   - package-ecosystem: github-actions
     directory: /
