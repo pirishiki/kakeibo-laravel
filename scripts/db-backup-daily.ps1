@@ -217,6 +217,9 @@ try {
             try {
                 $lastCopyText = ((Get-Content -LiteralPath $lastCopyFile -Raw) | Out-String).Trim()
                 $lastCopy = [datetime]::Parse($lastCopyText, [cultureinfo]::InvariantCulture, [System.Globalization.DateTimeStyles]::RoundtripKind)
+                # 今より先の日付は、時計が先へずれていたあいだに書いたもの。そのまま使うと、その日が来るまで
+                # 「7 日以上コピーできていない」と知らせられないので、いつコピーしたかわからないものとして扱う
+                if ($lastCopy -gt (Get-Date)) { $unreadable = $true }
             } catch {
                 # 空・こわれているときは、「いつコピーしたかわからない」として知らせる
                 $unreadable = $true
